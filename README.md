@@ -1,199 +1,430 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ملزمة الفيزياء - سادس علمي</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Tahoma, Arial, sans-serif; background: #f4f6fb; color: #1f2937; line-height: 1.8; }
-    header { background: #1e3a8a; color: #fff; text-align: center; padding: 16px; }
-    main { max-width: 900px; margin: 0 auto; padding: 16px; }
-    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    nav button { flex: 1 1 140px; padding: 10px; border: 1px solid #1e3a8a; background: #fff; color: #1e3a8a; border-radius: 8px; cursor: pointer; font-size: 15px; }
-    nav button.active { background: #1e3a8a; color: #fff; }
-    .card { background: #fff; border-radius: 10px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
-    .q-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
-    .q-text { font-weight: bold; flex: 1 1 260px; }
-    .btn { background: #2563eb; color: #fff; border: 0; border-radius: 6px; padding: 8px 12px; cursor: pointer; font-size: 14px; }
-    .btn.secondary { background: #6b7280; }
-    .answer { display: none; margin-top: 10px; padding: 10px; background: #ecfdf5; border-radius: 8px; }
-    .answer.show { display: block; }
-    .done { margin-top: 8px; font-size: 14px; }
-    .stats { text-align: center; margin-bottom: 12px; color: #374151; }
-    @media (max-width: 480px) { .q-text { flex-basis: 100%; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملزمة الفيزياء - سادس علمي</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Tahoma", "Segoe UI", sans-serif;
+    background: #f4f6fb;
+    color: #1f2937;
+    line-height: 1.8;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    color: #fff;
+    text-align: center;
+    padding: 28px 16px 22px;
+  }
+  header h1 { font-size: 1.7rem; margin-bottom: 4px; }
+  header p { opacity: 0.9; font-size: 0.95rem; }
+  .container { max-width: 860px; margin: 0 auto; padding: 16px; }
+
+  .stats {
+    background: #fff;
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-top: -22px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #e5e7eb;
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #22c55e, #16a34a);
+    transition: width 0.4s ease;
+  }
+
+  nav.units {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 18px 0 8px;
+    scrollbar-width: none;
+  }
+  nav.units button {
+    flex: 0 0 auto;
+    border: 2px solid #dbeafe;
+    background: #fff;
+    color: #1e3a8a;
+    padding: 8px 14px;
+    border-radius: 99px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  nav.units button.active {
+    background: #1e3a8a;
+    color: #fff;
+    border-color: #1e3a8a;
+  }
+
+  .unit-title {
+    font-size: 1.3rem;
+    color: #1e3a8a;
+    margin: 14px 0 12px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border-right: 6px solid #3b82f6;
+  }
+  .card.reviewed { border-right-color: #22c55e; }
+
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .num {
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #dbeafe;
+    color: #1e3a8a;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .question {
+    font-size: 1.1rem;
+    font-weight: bold;
+    flex: 1;
+    padding-top: 4px;
+  }
+  .label {
+    display: inline-block;
+    font-size: 0.8rem;
+    color: #6b7280;
+    margin-bottom: 2px;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    align-items: center;
+  }
+  .btn {
+    border: none;
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.92rem;
+    transition: opacity 0.2s;
+  }
+  .btn:hover { opacity: 0.85; }
+  .btn-audio { background: #fef3c7; color: #92400e; }
+  .btn-show { background: #1e3a8a; color: #fff; }
+  .btn-stop { background: #fee2e2; color: #991b1b; }
+
+  .check {
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 0.92rem;
+    color: #374151;
+  }
+  .check input { width: 18px; height: 18px; cursor: pointer; }
+
+  .answer {
+    display: none;
+    margin-top: 14px;
+    background: #ecfdf5;
+    border-radius: 12px;
+    padding: 14px 16px;
+    border: 1px dashed #34d399;
+  }
+  .answer.open { display: block; }
+  .answer-text { font-size: 1.02rem; color: #064e3b; }
+
+  .empty { text-align: center; color: #6b7280; padding: 30px 0; }
+
+  footer {
+    text-align: center;
+    color: #6b7280;
+    font-size: 0.85rem;
+    padding: 24px 12px 40px;
+  }
+
+  @media (max-width: 520px) {
+    header h1 { font-size: 1.3rem; }
+    .question { font-size: 1rem; }
+    .btn { font-size: 0.85rem; padding: 7px 11px; }
+  }
+</style>
 </head>
 <body>
-  <header>
-    <h1>ملزمة الفيزياء - سادس علمي</h1>
-    <div class="stats" id="stats"></div>
-  </header>
-  <main>
-    <nav id="nav"></nav>
-    <section id="content"></section>
-  </main>
 
-  <script>
-    // ====== المحتوى: أضف وحدات وأسئلة هنا ======
-    const UNITS = [
-      {
-        title: "الكهرباء الساكنة والتيار",
-        items: [
-          { q: "ما قانون أوم؟", a: "فرق الجهد بين طرفي موصل يساوي التيار المار فيه مضروباً في مقاومته، أي V = I × R." },
-          { q: "ما وحدة قياس المقاومة الكهربائية؟", a: "وحدة قياس المقاومة هي الأوم، ويرمز لها بالرمز Ω." },
-          { q: "ما القدرة الكهربائية، وكيف تُحسب؟", a: "القدرة الكهربائية هي معدل تحويل الطاقة الكهربائية، وتُحسب بالعلاقة P = V × I، ووحدتها الواط." }
-        ]
-      },
-      {
-        title: "المغناطيسية",
-        items: [
-          { q: "ما القوة المؤثرة في شحنة تتحرك داخل مجال مغناطيسي؟", a: "القوة المغناطيسية تساوي F = q × v × B × sin θ، حيث q الشحنة وv السرعة وB كثافة الفيض المغناطيسي وθ الزاوية بين السرعة والمجال." },
-          { q: "ما اتجاه المجال المغناطيسي حول سلك مستقيم يمر به تيار؟", a: "المجال المغناطيسي يكون على شكل دوائر متمركزة حول السلك، ويُحدد اتجاهها بقاعدة اليد اليمنى." },
-          { q: "متى تكون القوة المغناطيسية على شحنة متحركة أكبر ما يمكن؟", a: "تكون أكبر ما يمكن عندما تكون السرعة عمودية على المجال، أي عندما تكون الزاوية θ تساوي 90 درجة." }
-        ]
-      },
-      {
-        title: "الحث الكهرومغناطيسي",
-        items: [
-          { q: "ما قانون فاراداي للحث الكهرومغناطيسي؟", a: "القوة الدافعة الكهربائية المستحثة تساوي المعدل الزمني لتغير الفيض المغناطيسي، وتُكتب بالعلاقة: القوة الدافعة = -N × Δφ / Δt." },
-          { q: "ما نص قانون لنز؟", a: "اتجاه التيار المستحث يكون بحيث يعاكس السبب الذي أنتجه." },
-          { q: "ماذا يحدث للتيار المستحث إذا زاد عدد لفات الملف؟", a: "تزداد القوة الدافعة المستحثة بزيادة عدد اللفات، لأن القانون يتناسب طردياً مع N." }
-        ]
-      },
-      {
-        title: "الفيزياء الحديثة",
-        items: [
-          { q: "ما المقصود بالتأثير الكهروضوئي؟", a: "هو انبعاث إلكترونات من سطح فلز عند سقوط ضوء عليه بتردد مناسب." },
-          { q: "ما علاقة طاقة الفوتون بتردده؟", a: "طاقة الفوتون تساوي E = h × f، حيث h ثابت بلانك وf التردد." },
-          { q: "ما عمر النصف للنظير المشع؟", a: "هو الزمن اللازم لتفكك نصف عدد أنوية العينة المشعة." }
-        ]
-      }
-    ];
+<header>
+  <h1>ملزمة الفيزياء - سادس علمي</h1>
+  <p>أسئلة وأجوبة مع صوت للاستماع والمراجعة</p>
+</header>
 
-    // ====== الحالة والتخزين ======
-    const STORAGE_KEY = "phys-progress";
-    let progress = JSON.parse(localStorage.getItem(STORAGE_KEY)) || { reviewed: {} };
-    let currentUnit = 0;
+<div class="container">
+  <div class="stats">
+    <div>
+      <strong>التقدم في المراجعة:</strong>
+      <span id="statText">0 / 0</span>
+    </div>
+    <button class="btn btn-stop" id="stopAll">إيقاف الصوت</button>
+    <div class="progress-bar" style="width:100%;">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
 
-    function saveProgress() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-    }
+  <nav class="units" id="unitNav"></nav>
 
-    // ====== النطق ======
-    function speak(text) {
-      if (!("speechSynthesis" in window)) {
-        alert("المتصفح لا يدعم خاصية النطق.");
-        return;
-      }
-      speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "ar-SA";
-      utterance.rate = 0.9;
-      const arVoice = speechSynthesis.getVoices().find(v => v.lang.startsWith("ar"));
-      if (arVoice) utterance.voice = arVoice;
-      speechSynthesis.speak(utterance);
-    }
+  <h2 class="unit-title" id="unitTitle"></h2>
+  <div id="cards"></div>
+</div>
 
-    // ====== العرض ======
-    function renderNav() {
-      const nav = document.getElementById("nav");
-      nav.innerHTML = "";
-      UNITS.forEach((unit, index) => {
-        const btn = document.createElement("button");
-        btn.textContent = unit.title;
-        if (index === currentUnit) btn.classList.add("active");
-        btn.addEventListener("click", () => {
-          currentUnit = index;
-          render();
-        });
-        nav.appendChild(btn);
-      });
-    }
+<footer>تم تصميم هذه الملزمة للمراجعة الذاتية - حظاً موفقاً في الامتحان</footer>
 
-    function renderStats() {
-      const total = UNITS.reduce((sum, u) => sum + u.items.length, 0);
-      const done = Object.keys(progress.reviewed).length;
-      document.getElementById("stats").textContent = `تمت مراجعة ${done} من ${total} سؤالاً`;
-    }
+<script>
+// ===== المحتوى =====
+const UNITS = [
+  {
+    id: "u1",
+    title: "الكهرباء الساكنة والتيار",
+    items: [
+      { q: "ما الشحنة الكهربائية؟", a: "خاصية في الجسيمات تجعلها تتأثر بقوة كهربائية، وتقاس بوحدة الكولوم (C)." },
+      { q: "ما نص قانون أوم؟", a: "فرق الجهد بين طرفي الموصل يساوي شدة التيار المار فيه مضروبة في مقاومته، أي V = I × R." },
+      { q: "ما وحدة قياس المقاومة الكهربائية؟", a: "وحدتها في النظام الدولي هي الأوم، ويرمز لها بالرمز Ω." }
+    ]
+  },
+  {
+    id: "u2",
+    title: "المغناطيسية",
+    items: [
+      { q: "ما هو المجال المغناطيسي؟", a: "هو الحيز المحيط بالمغناطيس أو السلك الحامل للتيار، وتظهر فيه قوة مغناطيسية على المواد المؤثرة." },
+      { q: "ما القوة المتبادلة بين قطبين متشابهين؟", a: "تكون قوة تنافر، بينما تكون القوة بين القطبين المختلفين تجاذباً." },
+      { q: "ما قاعدة اليد اليمنى للسلك المستقيم؟", a: "إذا أمسكت السلك بيدك اليمنى وجعل الإبهام باتجاه التيار، فإن بقية الأصابع تشير إلى اتجاه خطوط المجال المغناطيسي." }
+    ]
+  },
+  {
+    id: "u3",
+    title: "الحث الكهرومغناطيسي",
+    items: [
+      { q: "ما نص قانون فاراداي للحث؟", a: "القوة الدافعة الكهربائية المستحثة تتناسب طردياً مع معدل التغير في الفيض المغناطيسي، وتعطى بالعلاقة: ε = -N × ΔΦ/Δt." },
+      { q: "ما الذي ينص عليه قانون لenz؟", a: "اتجاه التيار المستحث يكون بحيث يعاكس السبب الذي أنتجه، وهذا ما تعبر عنه الإشارة السالبة في قانون فاراداي." },
+      { q: "ما المحول الكهربائي؟", a: "جهاز يرفع أو يخفض الجهد المتناوب بالاعتماد على الحث المتبادل بين ملفين، ويعمل فقط مع التيار المتناوب." }
+    ]
+  },
+  {
+    id: "u4",
+    title: "الفيزياء الحديثة",
+    items: [
+      { q: "ما هي الظاهرة الكهروضوئية؟", a: "انبعاث الإلكترونات من سطح معدن عند سقوط ضوء ذي تردد مناسب عليه." },
+      { q: "ما فرضية دي برولي؟", a: "كل جسيم متحرك له طول موجي مرتبط بكمية حركته، ويعطى بالعلاقة λ = h / p." },
+      { q: "ما نص مبدأ الشك لهايزنبرغ؟", a: "لا يمكن تحديد موضع جسيم وكمية حركته في اللحظة نفسها بدقة مطلقة، فكلما زادت دقة أحدهما قلت دقة الآخر." }
+    ]
+  }
+];
 
-    function renderContent() {
-      const content = document.getElementById("content");
-      content.innerHTML = "";
-      const unit = UNITS[currentUnit];
+const STORAGE_KEY = "phys-progress";
+let currentUnit = 0;
+let progress = loadProgress();
 
-      unit.items.forEach((item, index) => {
-        const key = currentUnit + "-" + index;
+// ===== التخزين =====
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+}
 
-        const card = document.createElement("div");
-        card.className = "card";
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  } catch (e) {
+    // التخزين غير متاح، نتجاهل الخطأ
+  }
+}
 
-        const row = document.createElement("div");
-        row.className = "q-row";
+// ===== الصوت (صوت ولد بنبرة خشنة) =====
+let arabicVoice = null;
 
-        const qText = document.createElement("div");
-        qText.className = "q-text";
-        qText.textContent = (index + 1) + ". " + item.q;
+function pickVoice() {
+  const voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  const arVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("ar"));
+  const maleHints = ["male", "maged", "tarik", "hamed", "ahmed", "ziad"];
+  let found = arVoices.find(v => maleHints.some(h => v.name.toLowerCase().includes(h)));
+  arabicVoice = found || arVoices[0] || null;
+}
 
-        const speakQ = document.createElement("button");
-        speakQ.className = "btn";
-        speakQ.textContent = "🔊 نطق السؤال";
-        speakQ.addEventListener("click", () => speak(item.q));
+if (window.speechSynthesis) {
+  pickVoice();
+  speechSynthesis.onvoiceschanged = pickVoice;
+}
 
-        const showBtn = document.createElement("button");
-        showBtn.className = "btn secondary";
-        showBtn.textContent = "عرض الجواب";
+function speak(text) {
+  if (!window.speechSynthesis) {
+    alert("المتصفح لا يدعم خاصية الصوت.");
+    return;
+  }
+  speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "ar-SA";
+  if (arabicVoice) utter.voice = arabicVoice;
+  utter.pitch = 0.6;   // طبقة منخفضة لصوت ولد خشن
+  utter.rate = 0.95;
+  utter.volume = 1;
+  speechSynthesis.speak(utter);
+}
 
-        row.append(qText, speakQ, showBtn);
+// ===== بناء الواجهة =====
+function buildNav() {
+  const nav = document.getElementById("unitNav");
+  nav.innerHTML = "";
+  UNITS.forEach((unit, index) => {
+    const btn = document.createElement("button");
+    btn.textContent = (index + 1) + ". " + unit.title;
+    if (index === currentUnit) btn.classList.add("active");
+    btn.addEventListener("click", () => {
+      currentUnit = index;
+      render();
+    });
+    nav.appendChild(btn);
+  });
+}
 
-        const answer = document.createElement("div");
-        answer.className = "answer";
+function makeBtn(text, cls, handler) {
+  const b = document.createElement("button");
+  b.className = "btn " + cls;
+  b.textContent = text;
+  b.addEventListener("click", handler);
+  return b;
+}
 
-        const aText = document.createElement("p");
-        aText.textContent = item.a;
+function render() {
+  buildNav();
+  const unit = UNITS[currentUnit];
+  document.getElementById("unitTitle").textContent = unit.title;
+  const cards = document.getElementById("cards");
+  cards.innerHTML = "";
 
-        const speakA = document.createElement("button");
-        speakA.className = "btn";
-        speakA.textContent = "🔊 نطق الجواب";
-        speakA.addEventListener("click", () => speak(item.a));
+  unit.items.forEach((item, i) => {
+    const key = unit.id + "-" + i;
+    const card = document.createElement("div");
+    card.className = "card" + (progress[key] ? " reviewed" : "");
 
-        answer.append(aText, speakA);
+    const head = document.createElement("div");
+    head.className = "card-head";
 
-        const doneLabel = document.createElement("label");
-        doneLabel.className = "done";
-        const checkbox = document.createElement("input");
-        checkbox.type = "checkbox";
-        checkbox.checked = !!progress.reviewed[key];
-        checkbox.addEventListener("change", () => {
-          if (checkbox.checked) progress.reviewed[key] = true;
-          else delete progress.reviewed[key];
-          saveProgress();
-          renderStats();
-        });
-        doneLabel.append(checkbox, " تمت المراجعة");
+    const num = document.createElement("div");
+    num.className = "num";
+    num.textContent = i + 1;
 
-        showBtn.addEventListener("click", () => {
-          const open = answer.classList.toggle("show");
-          showBtn.textContent = open ? "إخفاء الجواب" : "عرض الجواب";
-        });
+    const qBox = document.createElement("div");
+    qBox.className = "question";
+    const qLabel = document.createElement("span");
+    qLabel.className = "label";
+    qLabel.textContent = "السؤال";
+    qBox.appendChild(qLabel);
+    qBox.appendChild(document.createElement("br"));
+    qBox.appendChild(document.createTextNode(item.q));
 
-        card.append(row, answer, doneLabel);
-        content.appendChild(card);
-      });
-    }
+    head.appendChild(num);
+    head.appendChild(qBox);
+    card.appendChild(head);
 
-    function render() {
-      renderNav();
-      renderStats();
-      renderContent();
-    }
+    const answer = document.createElement("div");
+    answer.className = "answer";
+    const aLabel = document.createElement("span");
+    aLabel.className = "label";
+    aLabel.textContent = "الجواب";
+    const aText = document.createElement("div");
+    aText.className = "answer-text";
+    aText.textContent = item.a;
+    const aAudio = makeBtn("🔊 استمع للجواب", "btn-audio", () => speak(item.a));
+    aAudio.style.marginTop = "8px";
+    answer.appendChild(aLabel);
+    answer.appendChild(aText);
+    answer.appendChild(aAudio);
 
-    // بعض المتصفحات تحمّل الأصوات بشكل متأخر
-    if ("speechSynthesis" in window) {
-      speechSynthesis.onvoiceschanged = () => {};
-    }
+    const row = document.createElement("div");
+    row.className = "btn-row";
 
-    render();
-  </script>
+    const qAudio = makeBtn("🔊 استمع للسؤال", "btn-audio", () => speak(item.q));
+    const toggle = makeBtn("إظهار الجواب", "btn-show", () => {
+      const open = answer.classList.toggle("open");
+      toggle.textContent = open ? "إخفاء الجواب" : "إظهار الجواب";
+    });
+
+    const checkLabel = document.createElement("label");
+    checkLabel.className = "check";
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = !!progress[key];
+    checkbox.addEventListener("change", () => {
+      if (checkbox.checked) progress[key] = true;
+      else delete progress[key];
+      saveProgress();
+      card.classList.toggle("reviewed", checkbox.checked);
+      updateStats();
+    });
+    checkLabel.appendChild(checkbox);
+    checkLabel.appendChild(document.createTextNode("تمت المراجعة"));
+
+    row.appendChild(qAudio);
+    row.appendChild(toggle);
+    row.appendChild(checkLabel);
+
+    card.appendChild(row);
+    card.appendChild(answer);
+    cards.appendChild(card);
+  });
+
+  updateStats();
+}
+
+function updateStats() {
+  let total = 0;
+  let done = 0;
+  UNITS.forEach(unit => {
+    unit.items.forEach((_, i) => {
+      total++;
+      if (progress[unit.id + "-" + i]) done++;
+    });
+  });
+  document.getElementById("statText").textContent = done + " / " + total;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById("progressFill").style.width = pct + "%";
+}
+
+document.getElementById("stopAll").addEventListener("click", () => {
+  if (window.speechSynthesis) speechSynthesis.cancel();
+});
+
+render();
+</script>
 </body>
 </html>
