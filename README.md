@@ -93,7 +93,7 @@ const DEF=P([
 ['ألغاز','فكّر خارج الصندوق','🧩','متوسط',['200|شيء كلما أخذت منه كبر، فما هو؟|الحفرة|الجبل|الظل|البحر','200|له عين ولا يرى، فما هو؟|الإبرة|السمكة|الباب|الكاميرا','400|أمشي بلا أرجل وأبكي بلا عيون، فمن أنا؟|السحاب|النهر|الساعة|الشمعة','400|ما الشيء الذي يكتب ولا يقرأ؟|القلم|الكتاب|الحاسوب|الورقة','600|ما الشيء الذي كلما جفّ ابتلّ؟|المنشفة|الصابون|الشمس|المطر','600|ما الذي له مفاتيح ولا يفتح قفلًا؟|لوحة المفاتيح|الباب|الخزنة|السيارة']],
 ['من الصورة','اكتشف من خلال الصورة','🖼️','سهل',['200|'+FQ+'|اليابان|الصين|كوريا|تايلاند|1','200|'+FQ+'|سويسرا|النمسا|الدنمارك|السويد|2','400|'+FQ+'|إيطاليا|المكسيك|إيرلندا|المجر|3','400|'+FQ+'|فرنسا|هولندا|روسيا|لوكسمبورغ|4','600|'+FQ+'|ألمانيا|بلجيكا|رومانيا|أرمينيا|5','600|'+FQ+'|بولندا|إندونيسيا|موناكو|النمسا|6']]
 ]);
-let data,pin='1234';
+let data,pin='58204713';
 try{const r=localStorage.getItem('qz2_data');if(r)data=JSON.parse(r);const p=localStorage.getItem('qz2_pin');if(p)pin=p}catch(e){}
 if(!Array.isArray(data)||!data.length)data=JSON.parse(JSON.stringify(DEF));
 const save=()=>{try{localStorage.setItem('qz2_data',JSON.stringify(data))}catch(e){}};
@@ -155,6 +155,7 @@ function resetAll(){if(confirmed('استعادة البيانات الافترا
 function chPin(){go('np')}
 function setPin(){const v=$('np').value.trim();if(v.length<4)return;pin=v;try{localStorage.setItem('qz2_pin',v)}catch(e){}go('admin')}
 function imgUp(c,q,inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,600/Math.max(im.width,im.height));const cv=document.createElement('canvas');cv.width=im.width*k;cv.height=im.height*k;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);updQ(c,q,'img',cv.toDataURL('image/jpeg',.8),1)};im.src=r.result};r.readAsDataURL(f)}
+[...document.body.childNodes].forEach(n=>{if(n.id!=='app'&&n.nodeName!=='SCRIPT')n.remove()});
 draw();
 </script>
 </body>
